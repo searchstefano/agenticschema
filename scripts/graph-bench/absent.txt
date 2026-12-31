@@ -1,0 +1,23 @@
+# page | a plausible question the page does not answer | words that would show up if it did
+un_test_usatoday1.html|What is the name of the airline Duncan flew with?|airlines?|brussels|flight
+un_test_techcrunch1.html|What was Facebook's annual revenue in 2005?|revenue
+un_test_theverge2.html|How many minutes does The Phantom Menace last?|minutes
+un_test_cnet.html|What screen size does Shaygan Kheradpir have on his own television?|inch
+ne_yna_co_kr.html|How many soldiers took part in the joint exercise?|soldiers
+ne_fox13now_001.html|How many people voted for the Colorado marijuana law?|voted
+ne_spanish_article.html|¿Cuántos años tiene la infanta Cristina?|años
+tr_zeit.de.zugverkehr.html|Wie viel kostet die Fahrkarte von Madrid nach Stockholm?|fahrkarte
+tr_heise.de.lithium.html|Wie viele Mitarbeiter hat die Duesenfeld GmbH?|mitarbeiter
+tr_meedia.de.freenet.html|Wie alt ist Christoph Vilanek?|jahre alt
+un_test_businessWeek3.html|What screen size in inches will the Apple TV set have?|inch
+ht_transgen.de.aktuell.html|Wie viel Geld hat die Forschung am Roslin Institute gekostet?|euro
+un_test_polygon.html|How many copies has Shovel Knight sold?|copies
+un_test_yahoo.html|What is Tim Cook's annual salary?|salary
+ht_revolutionpermanente.fr.antonin.html|Quel âge a Antonin Bernanos ?|ans
+ht_beltz.de.12wege.html|Wie viele Exemplare des Buches wurden verkauft?|exemplare
+tr_pluralsight.com.python.html|In what year was poetry first released?|released
+un_test_tags_abcau.html|How many gold medals did Australian swimmers win in London?|medal
+un_test_issue32.html|On what date will the court vote on the proposal?|vote
+tr_skateboardmsm.de.dormhagen.html|Wer hat den Contest im Jahr 2016 gewonnen?|gewonnen
+tr_franziska-elea.de.vuitton.html|Wie viel wiegt der Rucksack?|gramm
+ht_github.com.html|How many downloads per month does htmldate have?|downloads

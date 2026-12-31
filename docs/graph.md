@@ -55,10 +55,52 @@ is *kept* when its exact string is in what the reader is handed. Tokens are `o20
 - **The syntax does matter against JSON.** The same content costs 1.38x in JSON and 1.29x in TOON.
   Against plain markdown it is a tie (1.02x), with the positions thrown in.
 
+## Do small models read it?
+
+Two small models answered the same 79 questions, plus 22 questions (one per page) that the page does
+not answer. Both ran on a CPU with `llama.cpp`, 4-bit, temperature 0. *Asked* means a 150-token budget.
+
+| Model | What it was given | Prompt tokens | Right | Right when the answer was there | Citation holds the answer | Invented an answer (22) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 1.7B | whole markdown article | 1312 | 97% | 97% | 56% | 4 |
+| | graph, asked | 247 | 85% | 94% | 64% | 0 |
+| | markdown sentences + BM25 | 245 | 90% | 100% | 82% | 1 |
+| Gemma 3 1B | whole markdown article | 1268 | 82% | 82% | 26% | 10 |
+| | graph, asked | 239 | 80% | 89% | 54% | 6 |
+| | markdown sentences + BM25 | 235 | 85% | 96% | 51% | 4 |
+
+Prompt tokens are the model's own and include the instructions. Citations are counted over right answers.
+
+- **The graph is readable, but plain numbered sentences did slightly better** with both models: 71
+  right against 67, and 67 against 63. Four questions are too few to call that a real difference, but
+  nothing here favours the graph.
+- **The whole article gives Qwen more right answers** (77 of 79). For Gemma it is a tie.
+- **Short contexts invented less**: 0 to 1 against 4 for Qwen, 4 to 6 against 10 for Gemma.
+- **Two-level ids are a weak point.** Qwen gave half an id (`12` or `2` for `2.12`) in 17 of 79
+  answers, and 21% of its citations on right answers lead nowhere. With lines numbered 1, 2, 3 none did. Numbering the
+  written lines that way is the obvious next change; it has not been tried.
+
+Memory and time, one model at a time on two CPU threads, one question at a time:
+
+| | Qwen3 1.7B | Gemma 3 1B |
+| --- | ---: | ---: |
+| Peak memory, 2,048-token context | 2.5 GB | 1.5 GB |
+| Peak memory, 10,240-token context | 3.4 GB | 1.5 GB |
+| Seconds per question, graph | 1.8 | 1.7 |
+| Seconds per question, article of about 900 tokens | 6.1 | 7.4 |
+| Seconds per question, longest article (about 6,200 tokens) | 73 | 50 |
+
+Turning pages into graphs peaked at 254 MB in Node, over 236 pages. So both fit in 4 GB with short
+contexts; Qwen with whole articles leaves too little for the rest of the system. This is process memory
+on a larger machine, not a run on a 4 GB server, and a slower CPU will take longer.
+
 ## How far to trust this
 
-- It measures a ceiling. No model answered anything; whether one reads this format as well as it reads
-  markdown is untested.
+- The first table measures a ceiling: the answer is in the text, not that a model finds it.
+- The second is two models, one run each. Answers that did not match the expected string were judged by
+  Claude, listed without saying which text they came from; the accepted ones are in
+  `scripts/graph-bench/judged.txt`.
+- Articles are cited by quote and the other two by line number, so compare those citations with care.
 - The questions were written by the same hand (Claude) that wrote the format, from excerpts taken at
   the start, middle and end of longer articles. That favours openings, and so the cut.
 - Round one (30 pages held out from the first ten) went badly: 44% kept underlined against 48% for the
@@ -78,6 +120,10 @@ Questions are in `scripts/graph-bench/questions.txt`. The pages belong to their 
 here: they are test fixtures inside `trafilatura` 1.1.0, `newspaper4k` 0.9.6.1, `htmldate` 1.3.2 (PyPI
 source archives) and `unfluff` 3.2.0 (npm). Prefix each file with `tr_`, `ne_`, `ht_` or `un_`, save it
 as UTF-8 in one directory, then follow the header of `scripts/graph-bench/run.mjs`.
+
+For the models, `answer.mjs` and `score.mjs` say how. The weights came from Docker Hub, `ai/qwen3:1.7b-q4_K_M`
+and `ai/gemma3:1b-q4_K_M`. Memory is the peak resident size of
+`llama-server -np 1 -t 2 --cache-ram 0`; without that last flag it also keeps old prompts in memory.
 
 ## Related work
 
