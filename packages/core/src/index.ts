@@ -57,3 +57,15 @@ export {
   type FrontierLink,
 } from './context/index.js';
 export * from './types.js';
+export {
+  toPageGraph,
+  underline,
+  writePageGraph,
+  renderPageGraph,
+  type PageGraph,
+  type GraphEntity,
+  type GraphSection,
+  type GraphSentence,
+  type PageGraphOptions,
+  type RenderGraphOptions,
+} from './graph/index.js';
