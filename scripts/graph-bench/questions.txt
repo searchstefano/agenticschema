@@ -1,0 +1,153 @@
+# split | page | k=central fact, d=detail | question | answers that must ALL be present (a~b = either spelling)
+dev|tr_toralin.de.schmierfett.html|k|Bis zu wie viel Verschleiß kompensiert das Fett?|50%~50 %
+dev|tr_toralin.de.schmierfett.html|k|Für welchen Temperaturbereich ist das Fett geeignet?|+120
+dev|tr_toralin.de.schmierfett.html|d|Welche Penetration hat das Fett?|220|250
+dev|tr_toralin.de.schmierfett.html|d|Bis zu welcher Drehzahl schützt es Lager?|10.000 U/min
+dev|tr_adac.de.kindersitze.html|k|Wie viele Kindersitze fallen im Test durch?|Vier
+dev|tr_adac.de.kindersitze.html|k|Welche Note bekommt der Maxi-Cosi Cabriofix ohne Basis?|Maxi-Cosi Cabriofix|2,1
+dev|tr_adac.de.kindersitze.html|d|Was kostet der Cybex Pallas S-Fix?|Cybex Pallas S-Fix|300 €
+dev|tr_adac.de.kindersitze.html|d|Welcher Schadstoff belastet den Nachfolger Hy5 TT?|Naphthalin
+dev|tr_blog.python.org.html|k|Which Python version was released?|3.6.0
+dev|tr_blog.python.org.html|d|When do 3.6 maintenance releases start?|first quarter of 2017
+dev|tr_phys.org.tool.html|k|What substance covered the Neanderthal tool?|birch tar
+dev|tr_phys.org.tool.html|k|How old is the tool?|50,000 years
+dev|tr_phys.org.tool.html|d|On which beach was the tool found?|Zandmotor
+dev|tr_phys.org.tool.html|d|What is the DOI of the paper?|10.1073/pnas.1907828116
+dev|tr_wikimediafoundation.org.turkey.html|k|Which court ruled the block unconstitutional?|Constitutional Court
+dev|tr_wikimediafoundation.org.turkey.html|k|When was the ruling issued?|26 December 2019
+dev|tr_wikimediafoundation.org.turkey.html|d|How many articles does Turkish Wikipedia have?|335,000
+dev|tr_wikimediafoundation.org.turkey.html|d|Who is the Executive Director of the Wikimedia Foundation?|Katherine Maher
+dev|tr_lemire.me.json.html|k|How much slower is JSON for Modern C++ than simdjson?|20x
+dev|tr_lemire.me.json.html|k|At what speed does simdjson parse?|2 GB/s
+dev|tr_lemire.me.json.html|d|What is simdjson speed on the gsoc-2018 file?|gsoc-2018|3.3 GB/s
+dev|tr_lemire.me.json.html|d|Which compiler was used for the benchmark?|GCC 8.3
+dev|un_test_wikipedia1.html|k|Who directed the anime Now and Then, Here and There?|Akitaro Daichi
+dev|un_test_wikipedia1.html|k|How many episodes does the series have?|thirteen~13
+dev|un_test_wikipedia1.html|d|Which company released it after Central Park Media liquidation?|ADV Films
+dev|un_test_wikipedia1.html|d|When did episode 2 "A Boy and a Mad King" air?|October 21, 1999
+dev|tr_salon.com.emissions.html|k|How much did total US emissions fall?|2 percent
+dev|tr_salon.com.emissions.html|k|How much did coal generation slide?|18 percent
+dev|tr_salon.com.emissions.html|d|How much did renewable energy increase in 2019?|6 percent
+dev|tr_salon.com.emissions.html|d|Which research firm produced the estimate?|Rhodium Group
+dev|tr_landwirt.com.sensortechnik.html|k|Mit welchem Sensor lässt sich das Vorgemelk kontrollieren?|SMS4010
+dev|tr_landwirt.com.sensortechnik.html|d|Wer ist der Autor des Artikels?|PACHE
+dev|tr_sauvonsluniversite.com.spip.html|k|Quel jour a lieu la grève interprofessionnelle ?|24 septembre
+dev|tr_sauvonsluniversite.com.spip.html|k|Combien de collègues l'AG Éducation a-t-elle réunis ?|80 collègues
+dev|tr_sauvonsluniversite.com.spip.html|d|Quelle adresse mail pour envoyer les témoignages ?|suivi.reformes.blanquer@gmail.com
+test|tr_ebrosia.de.zinfandel.html|k|Wie viel Inhalt hat die Flasche?|0,75
+test|tr_ebrosia.de.zinfandel.html|k|Aus welchem Land kommt der Zinfandel?|USA
+test|tr_ebrosia.de.zinfandel.html|d|Wie lange ist die Lieferzeit?|1-3 Werktage
+test|tr_ebrosia.de.zinfandel.html|d|Welche Artikelnummer hat der Wein?|009345
+test|tr_kulinariaathome.com.mandelplätzchen.html|k|Wie lange dauert die Zubereitung?|25 Minuten
+test|tr_kulinariaathome.com.mandelplätzchen.html|k|Wie viele Plätzchen ergibt das Rezept?|40 Stück
+test|tr_kulinariaathome.com.mandelplätzchen.html|d|Wie viel Mehl braucht man?|300 g Mehl
+test|tr_kulinariaathome.com.mandelplätzchen.html|d|Auf welche Temperatur wird der Backofen vorgeheizt?|200 °C
+test|tr_nature.com.telescope.html|k|What is the name of the Chinese radio telescope?|Five-hundred-meter Aperture Spherical
+test|tr_nature.com.telescope.html|k|Which telescope is the next-largest single-dish telescope?|Arecibo
+test|tr_nature.com.telescope.html|d|How many extra dishes would the team add?|36 dishes
+test|tr_nature.com.telescope.html|d|How much does the Guiyang data-processing centre cost?|$23-million
+test|tr_en.wikipedia.org.tsne.html|k|What is t-SNE used for?|visualization
+test|tr_en.wikipedia.org.tsne.html|k|Who developed t-SNE?|Maaten|Hinton
+test|tr_en.wikipedia.org.tsne.html|d|Which method sets the bandwidth of the Gaussian kernels?|bisection method
+test|tr_en.wikipedia.org.tsne.html|d|Which distribution measures similarity in the low-dimensional map?|Student t-distribution
+test|tr_theverge.com.ios13.html|k|What is the iOS 13 FaceTime eye contact feature called?|Attention Correction
+test|tr_theverge.com.ios13.html|k|Which iPhones does the feature work on?|XS Max
+test|tr_theverge.com.ios13.html|d|Which Apple technology maps the user's face?|ARKit
+test|tr_theverge.com.ios13.html|d|Who first spotted the feature on Twitter?|Mike Rundle
+test|tr_nationalgeographic.co.uk.goats.html|k|Which island was restored?|Redonda
+test|tr_nationalgeographic.co.uk.goats.html|k|How many wild goats had to be relocated?|60 wild goats
+test|tr_nationalgeographic.co.uk.goats.html|d|How were goats transported off the island?|helicopter
+test|tr_nationalgeographic.co.uk.goats.html|d|Who coordinates the Redonda Restoration Programme?|Shanna Challenger
+test|tr_dw.com.uncork.html|k|Which grape variety is the article about?|Frühburgunder
+test|tr_dw.com.uncork.html|k|In which wine region is the grape grown?|Ahr Valley
+test|tr_dw.com.uncork.html|d|How many hectares of vines does the Ahr Valley have?|530 hectares
+test|tr_dw.com.uncork.html|d|When did Kreuzberg begin replanting Frühburgunder?|1981
+test|tr_threatpost.com.android.html|k|What is the Android ransomware called?|Filecoder.C
+test|tr_threatpost.com.android.html|k|How does the ransomware spread?|SMS
+test|tr_threatpost.com.android.html|d|After how many hours does the note claim data is lost?|72 hours
+test|tr_threatpost.com.android.html|d|What maximum archive size leaves files unencrypted?|51,200 KB
+test|tr_vancouversun.com.microsoft.html|k|By what year will Microsoft remove more carbon than it emits?|2030
+test|tr_vancouversun.com.microsoft.html|k|How large is the Climate Innovation Fund?|US$1 billion
+test|tr_vancouversun.com.microsoft.html|d|How much CO2 will Microsoft release in 2020?|16 million metric tons
+test|tr_vancouversun.com.microsoft.html|d|How many electric vans did Amazon pledge to buy?|100,000
+test|tr_luxuryhaven.co.hyatt.html|k|How many rooms does the resort have?|114-room
+test|tr_luxuryhaven.co.hyatt.html|k|On which island is the resort?|Phu Quoc
+test|tr_luxuryhaven.co.hyatt.html|d|What is the name of the spa?|An Mai Spa
+test|tr_luxuryhaven.co.hyatt.html|d|How long is the island's coastline?|93 miles
+test|tr_github.blog.spiceland.html|k|Where does Erin Spiceland work as a Software Engineer?|SpaceX
+test|tr_github.blog.spiceland.html|k|Did Erin finish college?|self-taught
+test|tr_github.blog.spiceland.html|d|In which city does Erin live?|Los Angeles
+test|tr_github.blog.spiceland.html|d|Who else is featured from Mozilla and Harvard?|Kathy Pham
+test|un_test_time2.html|k|What magnitude was the earthquake?|5.8
+test|un_test_time2.html|k|How long is the crack in the Washington Monument?|four inches
+test|un_test_time2.html|d|How tall is the obelisk?|555 feet
+test|un_test_time2.html|d|How many spires did the National Cathedral lose?|three out of four
+test|ne_autoindustria.html|k|Which engine does the new Sentra have?|2.0-liter
+test|ne_autoindustria.html|k|How much power does it put out?|151 PS
+test|ne_autoindustria.html|d|How big is the touchscreen?|8-inch
+test|ne_autoindustria.html|d|How many airbags does it have?|10 airbags
+test|ne_wired_001.html|k|Where does Ahmed Azza live?|Tel Rumeida
+test|ne_wired_001.html|k|How many manned checkpoints are there?|21 manned checkpoints
+test|ne_wired_001.html|d|What is the CCTV camera network called?|Hebron Smart City
+test|ne_wired_001.html|d|How many Palestinians live in H2?|35,000
+test|ht_futurezone.at.cc.html|k|Wer hat Creative Commons begründet?|Lessig
+test|ht_futurezone.at.cc.html|k|In welchem Jahr wurde Creative Commons begründet?|2001
+test|ht_futurezone.at.cc.html|d|Darf man eine CC-Lizenz später restriktiver machen?|nicht restriktiver~nicht erlaubt
+test|ht_futurezone.at.cc.html|d|Wer spricht für Creative Commons Österreich?|Losehand
+test|tr_futurezone.at.lyft.html|k|In welcher Stadt starten Lyft-Kunden mit Robotaxis?|Phoenix
+test|tr_futurezone.at.lyft.html|k|Mit wie vielen Fahrzeugen startet Waymo auf Lyft?|zehn Fahrzeuge
+test|tr_futurezone.at.lyft.html|d|Wie hoch waren die Erlöse von Lyft im ersten Quartal?|775 Millionen
+test|tr_futurezone.at.lyft.html|d|Wie hoch war der Verlust?|1,1 Milliarden
+test|tr_reuters.com.parasite.html|k|Which film won best cast ensemble at the SAG awards?|Parasite
+test|tr_reuters.com.parasite.html|k|Which actor and actress won?|Joaquin Phoenix|Zellweger
+test|tr_reuters.com.parasite.html|d|How much did The Irishman cost?|$170 million
+test|tr_reuters.com.parasite.html|d|Who directed Parasite?|Bong Joon Ho
+test|ht_wara-enforcement.org.guinee.html|k|À quelle peine Pokpa Soropogui est-il condamné ?|un an de prison
+test|ht_wara-enforcement.org.guinee.html|k|Quelle peine pour les deux coauteurs ?|5 ans de prison
+test|ht_wara-enforcement.org.guinee.html|d|Combien d'éléphants restait-il en 2004 ?|200 éléphants
+test|ht_wara-enforcement.org.guinee.html|d|Qui est la fondatrice de WARA ?|Houpline
+test|un_test_elmondo1.html|k|¿A quién detuvo la Guardia Civil en Francia?|Lesaka
+test|un_test_elmondo1.html|k|¿En qué ciudad fueron detenidos?|Macon
+test|un_test_elmondo1.html|d|¿A cuántos kilómetros de Lyon?|70 kilómetros
+test|un_test_elmondo1.html|d|¿A quién sustituyó Lesaka en el aparato militar?|Carrera Sarobe
+test|un_test_issue28.html|k|How many people were hospitalised in the chilli contest?|two in hospital~taken to the ERI
+test|un_test_issue28.html|k|What is the restaurant called?|Kismot
+test|un_test_issue28.html|d|Who was crowned curry queen?|Beverly Jones
+test|un_test_issue28.html|d|How many people took part?|20 people
+test|un_test_cnbc1.html|k|How many billions of short-term Treasurys will the Fed replace?|$400 billion
+test|un_test_cnbc1.html|d|What durations do the longer term securities have?|30-years
+test|ht_acredis.com.augenlidstraffung.html|k|Wie lange dauert die Operation?|1 bis 2 Stunden
+test|ht_acredis.com.augenlidstraffung.html|k|Wie lange ist das Ergebnis haltbar?|5 bis 15 Jahre
+test|ht_acredis.com.augenlidstraffung.html|d|Nach wie vielen Tagen werden die Fäden entfernt?|4 bis 6 Tagen
+test|ht_acredis.com.augenlidstraffung.html|d|Wie heißt das Triefauge medizinisch?|Ektropium
+test|ht_hobby-werkstatt-blog.de.roomba.html|k|Was kosten die Bauteile ungefähr?|5 Euro
+test|ht_hobby-werkstatt-blog.de.roomba.html|k|Welche Infrarot-LED wird verwendet?|TSAL5100
+test|ht_hobby-werkstatt-blog.de.roomba.html|d|Welcher Widerstand wird verwendet?|39 Ohm
+test|ht_hobby-werkstatt-blog.de.roomba.html|d|Welche Frequenz hat das Trägersignal?|38kHz~38 kHz
+test|ht_rosneft.com.licensing.html|k|How many licenses does Rosneft hold?|858
+test|ht_rosneft.com.licensing.html|k|How many new licenses were acquired in 2014?|28 new licenses
+test|ht_rosneft.com.licensing.html|d|What offshore field was discovered in the Kara Sea?|Pobeda
+test|tr_sueddeutsche.de.flixtrain.html|k|Ab wann soll der Deutschlandtakt eingeführt werden?|ab 2021
+test|tr_sueddeutsche.de.flixtrain.html|k|Wer ist Deutschland-Chef von Flixbus?|Stenger
+test|tr_sueddeutsche.de.flixtrain.html|d|Welcher Takt ist zwischen den größten Städten geplant?|30-Minuten-Takt
+test|tr_sueddeutsche.de.flixtrain.html|d|Um wie viel Millionen Euro werden Bahnfahrer entlastet?|400 Millionen
+test|un_test_engadget.html|k|What version is the new FiOS TV guide software?|1.9
+test|un_test_engadget.html|k|How much external storage is supported?|1TB
+test|un_test_engadget.html|d|How many streams can each box handle?|4 streams
+test|un_test_engadget.html|d|Who is the Director of Product Management?|Ambeault
+test|tr_psl.eu.luniversite.html|k|Quel décret valide les statuts de l'Université PSL ?|2019-1130
+test|tr_psl.eu.luniversite.html|k|Combien d'établissements composent l'université ?|11 établissements
+test|tr_psl.eu.luniversite.html|d|Combien d'étudiants compte PSL ?|17 000 étudiants
+test|tr_psl.eu.luniversite.html|d|Qui est le président de PSL ?|Alain Fuchs
+test|tr_stackoverflow.com.rust.html|k|How many years has Rust been the most loved language?|four years
+test|tr_stackoverflow.com.rust.html|k|What share of respondents haven't used Rust?|97%
+test|tr_stackoverflow.com.rust.html|d|What unlocks extra powers when safe Rust can't express a concept?|unsafe Rust
+test|tr_stackoverflow.com.rust.html|d|For how many years is Rust designed?|40 years
+test|tr_computerbase.de.htc.html|k|Wann kommt das HTC Touch bei o2 in den Handel?|25. Juni
+test|tr_computerbase.de.htc.html|k|Was kostet das Gerät ohne Vertrag?|449
+test|tr_computerbase.de.htc.html|d|Welches Betriebssystem kommt zum Einsatz?|Windows Mobile 6.0
+test|tr_computerbase.de.htc.html|d|Wie groß ist das Touchscreen?|2,8 Zoll
+test|ht_exporo.de.ezb.html|k|Wer ist Präsident der EZB?|Mario Draghi
+test|ht_exporo.de.ezb.html|k|Wann und wo wurde die EZB gegründet?|1998|Frankfurt
+test|ht_exporo.de.ezb.html|d|Wen löste Draghi ab?|Trichet
+test|ht_exporo.de.ezb.html|d|Aus wie vielen Mitgliedsstaaten entstand das Eurosystem?|elf
