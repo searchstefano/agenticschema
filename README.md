@@ -659,6 +659,7 @@ Custom tools pass through the same guard (name validation, description sanitizat
 | [`@agenticschema/profiles`](packages/profiles) | 20+ curated Schema.org type profiles + compact 924-class Schema.org inheritance hierarchy. |
 | [`@agenticschema/browser`](packages/browser) | W3C WebMCP adapter (`document.modelContext`). Self-contained IIFE script-tag build (~30.6 KB gzip, polyfill included). |
 | [`@agenticschema/server`](packages/server) | MCP 2026-07-28 server over stdio and HTTP (`createServer`, `createHttpHandler`) + concurrent multi-page scraper (`scrapePages`, `--json`). |
+| [`ask`](packages/ask) (prototype, not on npm) | Asks a question of the web: search, sentence selection, and an answer with verbatim sources from a small model on a 4 GB server. |
 
 ---
 
