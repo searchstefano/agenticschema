@@ -281,7 +281,8 @@ function mainElement(root: Element, blocks: Block[]): Element {
   let main = root;
   for (;;) {
     const next: Element | undefined = [...main.children].find(
-      (c) => (weight.get(c) ?? 0) >= total * 0.75
+      // One long paragraph is not a column: stepping into it would lose its heading.
+      (c) => (weight.get(c) ?? 0) >= total * 0.75 && !/^(?:p|li|dd|pre|blockquote)$/i.test(c.tagName)
     );
     if (!next) return main;
     main = next;

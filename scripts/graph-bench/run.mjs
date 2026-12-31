@@ -3,7 +3,7 @@
  *
  *   npm run build
  *   npm install --no-save gpt-tokenizer turndown turndown-plugin-gfm @mozilla/readability @toon-format/toon
- *   node scripts/graph-bench/run.mjs <pages-dir> [dev|test]
+ *   node scripts/graph-bench/run.mjs <pages-dir> [dev,test|final]
  *
  * An answer counts as kept when its exact string is still in what the reader
  * would be handed. That is a ceiling on what a model could answer, not a
@@ -20,8 +20,8 @@ import { toContext, toPageGraph, underline, writePageGraph } from '../../package
 import { parseDocument } from '../../packages/server/dist/index.js';
 import { answered, loadQuestions } from './lib.mjs';
 
-const [dir, split = 'test'] = process.argv.slice(2);
-if (!dir) throw new Error('usage: run.mjs <pages-dir> [dev|test]');
+const [dir, split = 'final'] = process.argv.slice(2);
+if (!dir) throw new Error('usage: run.mjs <pages-dir> [dev,test|final]');
 
 const service = new TurndownService({ headingStyle: 'atx' });
 service.use(gfm);
@@ -121,6 +121,11 @@ for (const page of pages) {
   put('graph, underlined', text, qs);
   put('markdown cut to the same tokens', lead(article, countTokens(text)), qs);
   put('toContext L1 (existing)', toContext(doc, { resolution: 'L1' }).context, qs);
+  const declared = graph.entities.length > 0 ? 'with Schema.org' : 'without Schema.org';
+  for (const q of qs) {
+    put(`${declared}: graph, asked, 150`, writePageGraph(underline(graph, { query: q.question, tokenBudget: 150 })), [q]);
+    put(`${declared}: markdown article`, article, [q]);
+  }
   for (const q of qs) if (!answered(text, q)) missed.push(`${q.kind} ${page} — ${q.question} (${q.answers})${answered(writePageGraph(graph), q) ? '' : '  LOST FROM GRAPH'}`);
 
   syntax.line += countTokens(text);

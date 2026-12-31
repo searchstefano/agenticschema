@@ -151,3 +151,83 @@ test|ht_exporo.de.ezb.html|k|Wer ist Präsident der EZB?|Mario Draghi
 test|ht_exporo.de.ezb.html|k|Wann und wo wurde die EZB gegründet?|1998|Frankfurt
 test|ht_exporo.de.ezb.html|d|Wen löste Draghi ab?|Trichet
 test|ht_exporo.de.ezb.html|d|Aus wie vielen Mitgliedsstaaten entstand das Eurosystem?|elf
+# round two: pages chosen and questions written after the weights were frozen
+final|un_test_usatoday1.html|k|What will Liberia do to Thomas Eric Duncan when he returns?|prosecute
+final|un_test_usatoday1.html|k|How many people has the Ebola outbreak killed?|3,338
+final|un_test_usatoday1.html|d|How many months pregnant was Williams?|seven months
+final|un_test_usatoday1.html|d|What job did Duncan have until September?|personal driver
+final|un_test_techcrunch1.html|k|When was the Zuckerberg interview recorded?|June 2005
+final|un_test_techcrunch1.html|k|How many US colleges did Zuckerberg want to expand to?|2,000
+final|un_test_techcrunch1.html|d|For how much did MySpace sell to Fox?|$580 million
+final|un_test_theverge2.html|k|When do the Star Wars movies launch on digital video services?|April 10th
+final|un_test_theverge2.html|k|What does the whole collection cost on Google Play?|$89
+final|un_test_theverge2.html|d|How much is an individual movie?|$19.99
+final|un_test_theverge2.html|d|Which pinball table game is included with Xbox Video?|Pinball FX 2
+final|un_test_cnet.html|k|On which device will Fios subscribers watch live TV?|iPad
+final|un_test_cnet.html|k|Who is the Verizon CIO?|Kheradpir
+final|un_test_cnet.html|d|After how many hours do video rentals expire?|48-hours~48 hours
+final|ne_yna_co_kr.html|k|Which newspaper blasted South Korea?|Rodong Sinmun
+final|ne_yna_co_kr.html|k|With which country did South Korea conduct the joint exercise?|United States~U.S.
+final|ne_yna_co_kr.html|d|What does the North demand before inter-Korean dialogue resumes?|plausible excuse
+final|ne_fox13now_001.html|k|What is the penalty for adults without health insurance in 2014?|$95
+final|ne_fox13now_001.html|k|How many new measures take effect?|40,000
+final|ne_fox13now_001.html|d|What minimum age is required to buy marijuana in Colorado?|over 21
+final|ne_fox13now_001.html|d|Which group wanted to use drones to monitor hunters?|Ethical Treatment of Animals~PETA
+final|ne_spanish_article.html|k|¿Qué juez imputa a la infanta Cristina?|Castro
+final|ne_spanish_article.html|k|¿Qué día está citada la infanta en Palma?|8 de marzo
+final|ne_spanish_article.html|d|¿Quién es el abogado de la Infanta?|Miquel Roca
+final|ne_spanish_article.html|d|¿Qué empresa compartía la infanta con su marido?|Aizoon
+final|tr_zeit.de.zugverkehr.html|k|Wie lange dauert die schnellste Zugverbindung von Madrid nach Stockholm?|36 Stunden
+final|tr_zeit.de.zugverkehr.html|k|Welcher Politiker fordert mehr Hochgeschwindigkeitszüge?|Lindner
+final|tr_zeit.de.zugverkehr.html|d|Wann erschien das Sondergutachten der Rechnungsprüfer?|Juni 2018
+final|tr_heise.de.lithium.html|k|Welche Firma hat das neue Recyclingverfahren entwickelt?|Duesenfeld
+final|tr_heise.de.lithium.html|k|Welche stoffliche Wiederverwertung erreicht das Verfahren?|96 Prozent
+final|tr_heise.de.lithium.html|d|Um wie viel sinkt der CO2-Fußabdruck der Batterie?|40 Prozent
+final|tr_heise.de.lithium.html|d|Wie hoch ist die Recyclingquote bisheriger Verfahren?|25 Prozent
+final|tr_meedia.de.freenet.html|k|Welches Unternehmen übernimmt Freenet?|Media Broadcast
+final|tr_meedia.de.freenet.html|k|Wie heißt der Freenet-Chef?|Vilanek
+final|tr_meedia.de.freenet.html|d|Wie hoch war das Schuldscheindarlehen?|560 Millionen
+final|tr_meedia.de.freenet.html|d|Wie viele eigene Läden hat Freenet?|600 eigene Läden
+final|un_test_businessWeek3.html|k|By when will there be an Apple TV set in the living room?|Christmas 2012
+final|un_test_businessWeek3.html|k|Which analyst found evidence of the Apple TV set?|Munster
+final|un_test_businessWeek3.html|d|What is the average cable bill per month?|$75
+final|un_test_businessWeek3.html|d|How many cable channels does the average home receive?|130
+final|ht_transgen.de.aktuell.html|k|Welche Tierseuche bedroht deutsche Landwirte?|Afrikanischen Schweinepest~Afrikanische Schweinepest
+final|ht_transgen.de.aktuell.html|k|Von welchem Tier stammt das Resistenz-Gen?|Warzenschwein
+final|ht_transgen.de.aktuell.html|d|An welchem schottischen Institut wird geforscht?|Roslin
+final|ht_transgen.de.aktuell.html|d|Welches englische Institut entwickelt einen Impfstoff?|Pirbright
+final|un_test_polygon.html|k|Who developed Shovel Knight?|Yacht Club Games
+final|un_test_polygon.html|k|When was the game released?|2014-06-26
+final|un_test_polygon.html|d|How long does each level take to complete?|half hour
+final|un_test_polygon.html|d|Who gives out helpful potions?|Troupple King
+final|un_test_yahoo.html|k|Who was named CEO of Apple after Steve Jobs?|Tim Cook
+final|un_test_yahoo.html|k|On what day did Jobs resign?|Wednesday
+final|un_test_yahoo.html|d|What was Apple's market value?|$349 billion
+final|un_test_yahoo.html|d|Which analyst said Cook is a good choice?|Shannon Cross
+final|ht_revolutionpermanente.fr.antonin.html|k|Qui est en prison depuis près de deux mois ?|Antonin Bernanos
+final|ht_revolutionpermanente.fr.antonin.html|k|Quel jour les militants ont-ils été arrêtés ?|15 avril
+final|ht_revolutionpermanente.fr.antonin.html|d|Quel juge a ordonné la détention provisoire ?|Pratz
+final|ht_beltz.de.12wege.html|k|Wer ist der Autor des Buches?|Raimund Schmid
+final|ht_beltz.de.12wege.html|k|Wie viele Pflegemodelle werden vorgestellt?|12
+final|ht_beltz.de.12wege.html|d|Wie viel wiegt das Buch?|459
+final|ht_beltz.de.12wege.html|d|Welches Format hat das Buch?|13,7 x 21,5
+final|tr_pluralsight.com.python.html|k|What are the tools in the post meant to manage?|environment management
+final|tr_pluralsight.com.python.html|d|What file does pipenv generate for the dependency graph?|Pipfile.lock
+final|tr_pluralsight.com.python.html|d|Which command builds the container with docker?|docker-compose build
+final|un_test_tags_abcau.html|k|How much was cut from the swimming budget?|half a million
+final|un_test_tags_abcau.html|k|After which Olympics did the poor results come?|London Olympics
+final|un_test_tags_abcau.html|d|Which head coach resigned?|Leigh Nugent
+final|un_test_tags_abcau.html|d|In which event did Jon Sieben win gold?|butterfly
+final|un_test_issue32.html|k|What is the proposed rule called?|Rule 31
+final|un_test_issue32.html|k|What information would be removed from court records?|dates of birth
+final|un_test_issue32.html|d|Who is the Oklahoma Attorney General?|Scott Pruitt
+final|un_test_issue32.html|d|Which district attorney called the rules an injustice?|Steidley
+final|tr_skateboardmsm.de.dormhagen.html|k|Wann findet der Contest statt?|19. August
+final|tr_skateboardmsm.de.dormhagen.html|k|Wie hoch ist das Preisgeld?|5.000 Euro
+final|tr_skateboardmsm.de.dormhagen.html|d|Um wie viel Uhr ist die Siegerehrung?|18:30
+final|tr_skateboardmsm.de.dormhagen.html|d|In welchem Club findet die Afterparty statt?|Veedel
+final|tr_franziska-elea.de.vuitton.html|k|Welchen Rucksack hat sie gekauft?|Palm Springs
+final|tr_franziska-elea.de.vuitton.html|k|Was hat der falsche Rucksack gekostet?|1500€
+final|tr_franziska-elea.de.vuitton.html|d|Von welcher Marke ist der Rock?|Zara
+final|ht_github.com.html|k|What does the htmldate library find?|creation date
+final|ht_github.com.html|d|Which parameter controls the extensive guess?|extensive_search
