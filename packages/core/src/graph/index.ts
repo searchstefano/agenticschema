@@ -117,7 +117,42 @@ function dataRows(table: Element): string[][] | undefined {
   return rows.filter((r) => r.length > 1).length > 1 ? rows : undefined;
 }
 
+/**
+ * A wrapper called `right-sidebar` or `has-ads` is usually describing the layout
+ * around the article, article included. So the class only counts on something
+ * small: past this share of the page's text, or of its paragraphs, the word is lying.
+ */
+const FURNITURE_SHARE = 0.15;
+/** Words that name the thing itself. A comment thread really can be half the page. */
+const SELF_NAMED = /(?:^|[\s_-])(?:comments|respond|reflist|references|navbox|catlinks)(?=$|[\s_-])/i;
+
+/** Characters in real paragraphs. A menu can be long, but it is not written in `<p>`. */
+function paragraphChars(el: Element): number {
+  let n = 0;
+  for (const p of el.querySelectorAll('p')) {
+    const length = squash(p.textContent ?? '').length;
+    if (length > 80) n += length;
+  }
+  return n;
+}
+
+/** `<a name="top">` that nobody closed swallows the page, and is not a link to it. */
+const isLink = (el: Element): boolean => el.hasAttribute('href') && !el.querySelector('p');
+
+function isFurniture(el: Element, page: { chars: number; prose: number }): boolean {
+  // `Section--ads` is a section that has ads next to it, not an ad.
+  const label = `${el.getAttribute('class') ?? ''} ${el.id}`.replace(/--[\w-]+|\b(?:has|with|no)-[\w-]+/g, ' ');
+  const aside = el.tagName.toLowerCase() === 'aside';
+  if (!aside && !FURNITURE.test(label)) return false;
+  const share = Math.max(
+    squash(el.textContent ?? '').length / Math.max(1, page.chars),
+    page.prose > 0 ? paragraphChars(el) / page.prose : 0
+  );
+  return share < (SELF_NAMED.test(label) ? 0.6 : FURNITURE_SHARE);
+}
+
 function collectBlocks(root: Element): Block[] {
+  const page = { chars: squash(root.textContent ?? '').length, prose: paragraphChars(root) };
   const blocks: Block[] = [];
   let buffer = '';
   let linkChars = 0;
@@ -170,14 +205,10 @@ function collectBlocks(root: Element): Block[] {
       }
       const marked =
         furniture ||
-        tag === 'aside' ||
-        (tag !== 'body' &&
-          tag !== 'article' &&
-          tag !== 'main' &&
-          FURNITURE.test(`${child.getAttribute('class') ?? ''} ${child.id}`));
+        (!['body', 'article', 'main'].includes(tag) && isFurniture(child, page));
 
       if (!BLOCK.has(tag)) {
-        walk(child, depth + 1, kind, level, marked, inLink || tag === 'a');
+        walk(child, depth + 1, kind, level, marked, inLink || (tag === 'a' && isLink(child)));
         continue;
       }
 
@@ -358,6 +389,29 @@ function termsOf(text: string): string[] {
   return out;
 }
 
+
+/**
+ * Fitted on the 40 question pages of the first round, then frozen and checked on
+ * pages it had not seen (`docs/graph.md`). Two of them are the interesting ones:
+ * a quantity is worth about as much as opening the article, and saying something
+ * new matters more than saying something central.
+ */
+const W = {
+  rank: 0.25,
+  lead: 0.3,
+  /** Sentences it takes for the lead bonus to halve. */
+  slope: 8,
+  quantity: 0.3,
+  name: 0.08,
+  fact: 0.6,
+  novelty: 0.9,
+  /** How much a long sentence is held against it: for the page, and for a question. */
+  cost: 0.3,
+  questionCost: 0.35,
+  neighbour: 0.5,
+  prior: 1,
+} as const;
+
 const CREDIT = /©|^\(?(?:credit|photo|photograph|image|foto|bild|copyright|advertisement|source|quelle)\b/i;
 const QUANTITY = /(?:[$€£¥]\s?\d|\d[\d.,\s]*(?:\p{L}{1,3}\b|[%€$£°]|\s\p{L}{3,}))/gu;
 
@@ -367,7 +421,7 @@ const QUANTITY = /(?:[$€£¥]\s?\d|\d[\d.,\s]*(?:\p{L}{1,3}\b|[%€$£°]|\s\p
  * idea as TextRank, but through the terms, so the cost grows with the length of
  * the page and not with its square.
  */
-function scoreSentences(sections: GraphSection[], title: string): void {
+function scoreSentences(sections: GraphSection[]): void {
   const sentences = sections.flatMap((s) => s.sentences);
   if (sentences.length === 0) return;
   const terms = sentences.map((s) => [...new Set(termsOf(s.text))]);
@@ -393,22 +447,17 @@ function scoreSentences(sections: GraphSection[], title: string): void {
     rank = next.map((v) => 0.15 + (0.85 * v) / top);
   }
 
-  const titleTerms = new Set(termsOf(title));
   let position = 0;
   for (const [i, sentence] of sentences.entries()) {
-    const inTitle = terms[i]!.filter((t) => titleTerms.has(t)).length;
     const quantities = Math.min(3, (sentence.text.match(QUANTITY) ?? []).length);
     const names = Math.min(3, properNames(sentence.text).length);
-    const lead = 1 / (1 + position / 4);
-    const first = sentence.id.endsWith('.1') ? 0.15 : 0;
+    const lead = 1 / (1 + position / W.slope);
     const score =
-      0.5 * rank[i]! +
-      0.5 * lead +
-      first +
-      0.12 * quantities +
-      0.08 * names +
-      0.25 * Math.min(1, inTitle / 3) +
-      (sentence.kind === 'fact' ? 0.35 : 0);
+      W.rank * rank[i]! +
+      W.lead * lead +
+      W.quantity * quantities +
+      W.name * names +
+      (sentence.kind === 'fact' ? W.fact : 0);
     // A fragment carries nothing on its own, and a credit line is about the photo.
     const weak =
       sentence.kind === 'prose' &&
@@ -491,7 +540,12 @@ function declaredEntities(doc: Document, title: string): GraphEntity[] {
       const plain: string[] = [];
       for (const value of values.slice(0, 12)) {
         if (!isRef(value)) {
-          plain.push(sanitizeText(String(value), 240).replace(/^https?:\/\/schema\.org\//, ''));
+          plain.push(
+            sanitizeText(String(value), 240)
+              .replace(/^https?:\/\/schema\.org\//, '')
+              // The hour and the time zone cost more than the date does.
+              .replace(/^(\d{4}-\d{2}-\d{2})T[\d:.+Z-]+$/, '$1')
+          );
           continue;
         }
         const target = graph.nodes.get(value.ref);
@@ -508,6 +562,7 @@ function declaredEntities(doc: Document, title: string): GraphEntity[] {
       }
       if (plain.some(Boolean)) node.props[sanitizeText(key, 40)] = plain.filter(Boolean).join(', ');
     }
+    if (node.props['dateModified'] === node.props['datePublished']) delete node.props['dateModified'];
     return id;
   };
 
@@ -532,9 +587,25 @@ function withoutEchoes(entities: GraphEntity[], sections: GraphSection[]): Graph
   return entities;
 }
 
+/**
+ * The body with the page in it. When something stray comes before `<html>` or
+ * `<body>`, a server-side parser makes an empty body of its own and leaves the
+ * page's one further down, where `doc.body` does not look.
+ */
+function contentRoot(doc: Document): Element | null {
+  let best: Element | null = null;
+  let most = 0;
+  for (const body of doc.querySelectorAll('body')) {
+    // Not `getElementsByTagName('*')`: linkedom answers 0 to that.
+    const size = body.querySelectorAll('*').length;
+    if (size > most) [best, most] = [body, size];
+  }
+  return best ?? doc.body ?? doc.documentElement;
+}
+
 export function toPageGraph(doc: Document, options: PageGraphOptions = {}): PageGraph {
   const meta = extractMeta(doc);
-  const root = doc.body ?? doc.documentElement;
+  const root = contentRoot(doc);
   const h1 = squash(root?.querySelector('h1')?.textContent ?? '');
   const title = sanitizeText(meta.title ?? h1, 200) || sanitizeText(h1, 200);
   const url = meta.canonical ?? options.baseUrl;
@@ -550,7 +621,7 @@ export function toPageGraph(doc: Document, options: PageGraphOptions = {}): Page
       (b.kind === 'heading' || b.linkChars / b.text.length < 0.6 || b.text.includes('@'))
   );
   const sections = buildSections(content, title, lang);
-  scoreSentences(sections, title);
+  scoreSentences(sections);
 
   return {
     title,
@@ -589,7 +660,7 @@ function scoreForQuery(sections: GraphSection[], query: string): Map<string, num
     all.map(({ sentence }, i) => [
       sentence.id,
       // The answer is often the sentence after the one that uses the question's words.
-      own[i]! + 0.3 * Math.max(own[i - 1] ?? 0, own[i + 1] ?? 0) + 0.3 * sentence.score,
+      own[i]! + W.neighbour * Math.max(own[i - 1] ?? 0, own[i + 1] ?? 0) + W.prior * sentence.score,
     ])
   );
 }
@@ -618,14 +689,15 @@ export function underline(graph: PageGraph, options: RenderGraphOptions = {}): P
   // Headings stay even with nothing marked under them: they are the map. A page
   // with more headings than budget keeps only the ones it can hang a sentence on.
   const headings = graph.sections.reduce((n, s) => n + estimateBpeTokens(s.heading) + 5, 0);
-  const wholeMap = headings <= left * 0.35;
+  // A question is not asking for the map.
+  const wholeMap = !options.query && headings <= left * 0.35;
   if (wholeMap) left -= headings;
 
   const entities: GraphEntity[] = [];
   for (const entity of graph.entities) {
     const tokens = estimateBpeTokens(entityLine(entity));
     // Declared facts are the best value on the page, but not at any price.
-    if (tokens > left * 0.5) continue;
+    if (tokens > left * (options.query ? 0.25 : 0.5)) continue;
     entities.push(entity);
     left -= tokens;
   }
@@ -645,7 +717,7 @@ export function underline(graph: PageGraph, options: RenderGraphOptions = {}): P
       const terms = words.get(s.id)!;
       const fresh = terms.filter((t) => !covered.has(t)).length / Math.max(1, terms.length);
       const base = ranking ? ranking.get(s.id)! : s.score;
-      const value = (base * (0.4 + 0.6 * fresh)) / Math.pow(cost.get(s.id)!, ranking ? 0.15 : 0.3);
+      const value = (base * (1 - W.novelty + W.novelty * fresh)) / Math.pow(cost.get(s.id)!, ranking ? W.questionCost : W.cost);
       if (value > bestValue) [best, bestValue] = [i, value];
     }
     if (best === -1) break;
@@ -665,7 +737,8 @@ export function underline(graph: PageGraph, options: RenderGraphOptions = {}): P
 }
 
 const titleLine = (g: PageGraph): string =>
-  ['#', g.lang, quote(g.title), g.url].filter(Boolean).join(' ');
+  // No URL: whoever fetched the page has it, and it can cost as much as a sentence.
+  ['#', g.lang, quote(g.title)].filter(Boolean).join(' ');
 
 /**
  * One line per thing. Everything off the page has been through `sanitizeText`,
@@ -676,7 +749,13 @@ export function writePageGraph(graph: PageGraph): string {
   const lines = [titleLine(graph), ...graph.entities.map(entityLine)];
   for (const section of graph.sections) {
     if (section.heading) lines.push(`§${section.id} ${section.heading} [${section.size}]`);
-    for (const s of section.sentences) lines.push(`${s.id} ${s.text}`);
+    let next = '';
+    for (const s of section.sentences) {
+      // Neighbours continue the line, so an id is only paid for after a gap.
+      if (s.id === next && s.kind === 'prose') lines[lines.length - 1] += ` ${s.text}`;
+      else lines.push(`${s.id} ${s.text}`);
+      next = s.kind === 'prose' ? `${section.id}.${Number(s.id.split('.')[1]) + 1}` : '';
+    }
   }
   return lines.join('\n');
 }
