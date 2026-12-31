@@ -12,7 +12,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build -w @agenticschema/core -w @agenticschema/profiles -w @agenticschema/browser -w @agenticschema/server",
+    "build": "npm run build -w @agenticschema/core -w @agenticschema/profiles -w @agenticschema/browser -w @agenticschema/server -w @agenticschema/ask",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:corpus": "vitest run --config vitest.corpus.config.ts",

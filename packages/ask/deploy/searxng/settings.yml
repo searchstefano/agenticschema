@@ -1,0 +1,9 @@
+use_default_settings: true
+search:
+  formats: [html, json] # json is off by default, and it is all this uses
+server:
+  # Nothing here is reachable from outside the compose network, so there are no
+  # sessions to protect and nobody to rate-limit.
+  secret_key: "not-exposed"
+  limiter: false
+  image_proxy: false

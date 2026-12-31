@@ -1,0 +1,38 @@
+# The whole thing on one small server. No port is published.
+#
+#   docker compose up -d llm searxng     (the first start downloads 1.3 GB)
+#   docker compose run --rm ask "Chi ha progettato la Mole Antonelliana?"
+#
+# To search with Brave instead: put BRAVE_API_KEY in `.env`, set SEARXNG_URL to
+# an empty value there, and leave searxng out of the first command.
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      --docker-repo ai/qwen3.5:2b-q4_K_M --no-mmproj
+      -c 4096 -np 1 --cache-ram 0 --host 0.0.0.0 --port 8080
+    volumes: [models:/root/.cache]
+    mem_limit: 2560m
+    restart: unless-stopped
+
+  searxng:
+    image: searxng/searxng:latest
+    volumes: [./searxng/settings.yml:/etc/searxng/settings.yml:ro]
+    environment:
+      GRANIAN_HOST: 0.0.0.0 # its default needs IPv6, which small servers often lack
+    mem_limit: 512m
+    restart: unless-stopped
+
+  ask:
+    build:
+      context: ../../..
+      dockerfile: packages/ask/deploy/Dockerfile
+    profiles: [ask]
+    environment:
+      LLM_URL: http://llm:8080
+      SEARXNG_URL: ${SEARXNG_URL-http://searxng:8080}
+      BRAVE_API_KEY: ${BRAVE_API_KEY-}
+    mem_limit: 512m
+
+volumes:
+  models:
