@@ -15,7 +15,8 @@
     // TypeScript 7 ha rimosso `baseUrl`: i path devono essere relativi a questo file.
     "paths": {
       "@agenticschema/core": ["./packages/core/src/index.ts"],
-      "@agenticschema/profiles": ["./packages/profiles/src/index.ts"]
+      "@agenticschema/profiles": ["./packages/profiles/src/index.ts"],
+      "@agenticschema/server": ["./packages/server/src/index.ts"]
     }
   }
 }

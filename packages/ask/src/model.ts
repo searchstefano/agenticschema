@@ -46,8 +46,9 @@ export function writeEvidence(evidence: readonly Evidence[]): string {
 
 /** Any server that speaks the OpenAI chat API and can hold a reply to a JSON schema. Written against `llama-server`. */
 export function chatModel(baseUrl: string, options: { model?: string; timeoutMs?: number } = {}): Model {
+  const endpoint = new URL('v1/chat/completions', baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
   const chat = async (messages: object[], more: object): Promise<string> => {
-    const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/v1/chat/completions`, {
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       signal: AbortSignal.timeout(options.timeoutMs ?? 120_000),
