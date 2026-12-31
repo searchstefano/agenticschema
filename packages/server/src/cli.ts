@@ -13,6 +13,7 @@ import {
   createServer,
   forageUrls,
   fuseUrls,
+  graphPages,
   scrapePages,
 } from './index.js';
 
@@ -30,6 +31,8 @@ Options
   --fallback          synthesise entities & search actions from OpenGraph/meta/forms
   --json              scrape and print structured JSON to stdout instead of serving MCP
   --context           print 1-turn hybrid LLM context (structured facts + deduplicated prose)
+  --graph             print the page as an underlined graph (experimental; --json for the whole graph)
+  --open <n,n>        with --graph: sections to print in full
   --forage            adaptive foveated multi-page exploration (L0 -> L1 -> L2)
   --fuse              fuse multiple URLs into an independence-weighted consensus or comparison matrix
   --resolution <lvl>  holographic resolution: L0 (~86 tok pulse), L1 (~454 tok epistemic), L2 (full)
@@ -61,6 +64,8 @@ interface Args {
   fallback: boolean;
   json: boolean;
   context: boolean;
+  graph: boolean;
+  open?: number[];
   forage: boolean;
   fuse: boolean;
   resolution?: 'L0' | 'L1' | 'L2';
@@ -81,6 +86,7 @@ function parseArgs(argv: readonly string[]): Args {
     fallback: false,
     json: false,
     context: false,
+    graph: false,
     forage: false,
     fuse: false,
     earlyAbort: false,
@@ -105,6 +111,10 @@ function parseArgs(argv: readonly string[]): Args {
       args.json = true;
     } else if (arg === '--context') {
       args.context = true;
+    } else if (arg === '--graph') {
+      args.graph = true;
+    } else if (arg === '--open') {
+      args.open = (argv[++i] ?? '').split(',').map(Number).filter(Number.isInteger);
     } else if (arg === '--forage') {
       args.forage = true;
     } else if (arg === '--fuse') {
@@ -164,6 +174,19 @@ if (args.forage) {
 if (args.fuse) {
   const fused = await fuseUrls(args.urls, pipeline);
   process.stdout.write(`${args.json ? JSON.stringify(fused, null, 2) : fused.context}\n`);
+  process.exit(0);
+}
+
+if (args.graph) {
+  const pages = await graphPages(args.urls, {
+    ...pipeline,
+    ...(args.open ? { open: args.open } : {}),
+  });
+  process.stdout.write(
+    args.json
+      ? `${JSON.stringify(pages.map((p) => p.graph), null, 2)}\n`
+      : `${pages.map((p) => p.text).join('\n\n')}\n`
+  );
   process.exit(0);
 }
 

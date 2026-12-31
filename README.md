@@ -151,6 +151,9 @@ npx @agenticschema/server --forage --query "price weight battery" https://exampl
 # Copy-Discounted Knowledge Graph Fusion: fuse N search results via SimHash independence + Bayesian Consensus:
 npx @agenticschema/server --fuse --query "price weight battery" https://example.com/p1 https://example.com/p2
 
+# Experimental: the page as an underlined graph, sentences picked for the question (see docs/graph.md)
+npx @agenticschema/server --graph --query "battery life" --budget 150 https://en.wikipedia.org/wiki/Backpack
+
 # Or scrape any page directly to structured JSON (with OpenGraph/meta/form fallback):
 npx @agenticschema/server --json --fallback https://en.wikipedia.org/wiki/Backpack
 ```

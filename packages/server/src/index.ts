@@ -11,8 +11,10 @@ import {
   fusePages,
   materialize,
   needsDocument,
+  renderPageGraph,
   scrape,
   toContext,
+  toPageGraph,
   toTools,
   toSlug,
   type ContextOptions,
@@ -20,7 +22,9 @@ import {
   type Diagnostic,
   type ForagedWavefrontResult,
   type FusedContextResult,
+  type PageGraph,
   type PipelineOptions,
+  type RenderGraphOptions,
   type ScrapeResult,
   type ToolDescriptor,
 } from '@agenticschema/core';
@@ -289,6 +293,25 @@ export async function contextPages(
         url: page.url,
         ...result,
       };
+    })
+  );
+}
+
+/**
+ * Fetches pages and returns each as a graph plus its underlined text. Always
+ * builds the DOM: which text belongs to the article is a question about the tree.
+ */
+export async function graphPages(
+  sources: readonly (PageSource | string)[],
+  options: CreateServerOptions & RenderGraphOptions = {}
+): Promise<Array<{ url: string; graph: PageGraph; text: string }>> {
+  return Promise.all(
+    sources.map(async (s) => {
+      const page = typeof s === 'string' ? { url: s } : s;
+      // An early abort keeps the head only, and the graph is made of the body.
+      const html = page.html ?? (await fetchHtml(page.url, { ...options, earlyAbort: false }));
+      const graph = toPageGraph(parseDocument(html), { baseUrl: page.url });
+      return { url: page.url, graph, text: renderPageGraph(graph, options) };
     })
   );
 }
